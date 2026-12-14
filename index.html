@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Live Masterclass: Reserve Your Spot</title>
+<meta name="claude:search" content="A mobile-first landing page for a free live online class. It has a hero with countdown, a reserved-seat card, a what-you-will-learn list, testimonial slots, bonuses, FAQ and buttons that open a free registration form that leads to a community chat. Similar to a webinar or masterclass registration funnel.">
+<style>
+:root{--bg:#0b0b0d;--surface:#16171a;--text:#f4f5f2;--muted:#a3a79d;--accent:#9dff3c;--grad:linear-gradient(135deg,#c4ff3d 0%,#5fe36a 100%);--accent-text:#0b0f08;--line:#26282c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.bar{background:var(--grad);color:var(--accent-text);text-align:center;font-size:13px;font-weight:700;padding:8px 12px;letter-spacing:.03em}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h1{font-size:36px;line-height:1.1;margin:12px 0 8px}
+h2{font-size:26px;line-height:1.2;margin:8px 0 10px}
+h3{margin:0 0 4px;font-size:17px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pill{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700}
+.btn{display:block;width:100%;background:var(--grad);color:var(--accent-text);border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.media{background:var(--surface);border:1px dashed var(--line);border-radius:14px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:12px;margin:16px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.facts div{background:var(--surface);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.facts b{display:block;color:var(--text);font-size:15px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0;text-align:center}
+.cd div{background:var(--surface);border-radius:10px;padding:10px 0;font-size:11px;color:var(--muted)}
+.cd b{display:block;font-size:26px;color:var(--text)}
+.ticket{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.ticket .row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0;font-size:14px}
+.ticket .row span:first-child{color:var(--muted)}
+.stamp{display:inline-block;margin-top:12px;border:2px solid var(--accent);color:var(--accent);border-radius:8px;padding:2px 10px;font-weight:800;letter-spacing:.08em;font-size:13px}
+ul.check{list-style:none;padding:0;margin:16px 0}
+ul.check li{padding:10px 0 10px 32px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li b{color:var(--accent)}
+ul.check li:before{content:"✓";position:absolute;left:0;top:10px;background:var(--grad);color:var(--accent-text);width:22px;height:22px;border-radius:50%;text-align:center;font-size:13px;line-height:22px;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.vrow .media{flex:0 0 44%;scroll-snap-align:start}
+.card{background:var(--surface);border-radius:12px;padding:14px}
+.stats{display:flex;gap:10px;text-align:center;margin:16px 0}
+.stats div{flex:1;background:var(--surface);border-radius:12px;padding:12px 4px;font-size:12px;color:var(--muted)}
+.stats b{display:block;font-size:20px;color:var(--text)}
+details{background:var(--surface);border-radius:12px;padding:14px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:var(--muted)}
+.fine{font-size:12px;color:var(--muted);padding:24px 0 40px}
+#privacy{font-size:12px;color:var(--muted);margin:0 0 40px}
+#privacy p{margin:8px 0 0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50;padding-top:env(safe-area-inset-top,0px)}
+#modal.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));position:relative}
+.x{position:absolute;right:14px;top:10px;background:none;border:0;font-size:28px;color:var(--muted);cursor:pointer}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=tel]{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:16px;font-family:inherit}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);margin:14px 0}
+.consent input{margin-top:3px}
+#err{color:#d33;font-size:13px;min-height:18px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="bar">🚨 FREE LIVE CLASS · LIMITED SPOTS</div>
+
+<section>
+<div class="wrap">
+<span class="pill">LIVE ONLINE · FREE</span>
+<h1 id="headline">Learn How to Day Trade From Your Phone</h1>
+<p class="muted" id="sub">A simple, step-by-step system taught live by Jalen Jones. No experience needed.</p>
+<div class="media">Add your intro video or photo here</div>
+<div class="facts">
+<div>Where<b>Live Online</b></div><div>Experience<b>None Needed</b></div>
+<div>Seats<b>Limited</b></div><div>Price<b>100% Free</b></div>
+</div>
+<button class="btn" data-open>Reserve My Free Spot →</button>
+<div class="cd" id="cd"><div><b>00</b>Days</div><div><b>00</b>Hours</div><div><b>00</b>Mins</div><div><b>00</b>Secs</div></div>
+<p class="muted" style="text-align:center;font-size:13px" id="cdnote">Next live class countdown</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">The Roundtable · Reservations Open</span>
+<h2>Your seat at the table is waiting.</h2>
+<p class="muted">Every session has a limited number of seats. Reserve yours and we’ll hold it for you.</p>
+<div class="ticket">
+<h3>The Roundtable · Reserved Seating</h3>
+<div class="row"><span>Reserved for</span><b>You</b></div>
+<div class="row"><span>Hosted by</span><b>Jalen Jones</b></div>
+<div class="row"><span>Session</span><b>Next Live Class</b></div>
+<div class="row"><span>Venue</span><b>Live Online</b></div>
+<div class="row"><span>Cover</span><b>$0.00 · Complimentary</b></div>
+<span class="stamp">SEAT HELD</span>
+</div>
+<button class="btn" data-open>Reserve My Seat →</button>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">In this free class</span>
+<h2>What you’ll walk away knowing</h2>
+<ul class="check">
+<li><b>How easy it is to make money using your phone</b> — the whole model runs from an app in your pocket.</li>
+<li><b>The exact proven model that has helped Jalen develop over 1,000 profitable traders globally</b> — laid out step by step so you can follow it.</li>
+<li><b>Access to the Roundtable system he charges over $2,500 for — free</b> for everyone in this class.</li>
+<li><b>Copy and paste with him every day</b> — take the same trades he takes with one tap.</li>
+<li><b>How to get invited to his live Mastermind events</b> and trade shoulder-to-shoulder with the team.</li>
+<li><b>How to stop gambling and start trading with a plan</b> — confidence instead of emotion.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">Real people · Real stories</span>
+<h2>Hear from current students</h2>
+<p class="muted">Real stories from current Roundtable students. Swipe to see more →</p>
+<div class="vrow">
+<div class="media" style="aspect-ratio:9/12;margin:0">Student video 1</div>
+<div class="media" style="aspect-ratio:9/12;margin:0">Student video 2</div>
+<div class="media" style="aspect-ratio:9/12;margin:0">Student video 3</div>
+<div class="media" style="aspect-ratio:9/12;margin:0">Student video 4</div>
+<div class="media" style="aspect-ratio:9/12;margin:0">Student video 5</div>
+<div class="media" style="aspect-ratio:9/12;margin:0">Student video 6</div>
+</div>
+<p class="fine" style="padding:12px 0 16px">Results shared by real students. Individual results vary and are not guaranteed.</p>
+<button class="btn" data-open>I Want Results Like This →</button>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">Meet Jalen Jones · The Roundtable</span>
+<h2>From reading defenses<br>to reading the markets.</h2>
+<div class="media" style="aspect-ratio:1">Your photo</div>
+<p><b>Former pro quarterback. Entrepreneur. Trading educator.</b></p>
+<p>As a professional quarterback, Jalen Jones learned to read the defense, make decisions under pressure, and execute the game plan. He brought that same discipline to day trading and found his calling in teaching others how to develop it for themselves.</p>
+<p>Today, Jalen leads The Roundtable, a global trading community where members learn to read charts, manage risk, and track their results as they work toward milestones like their first trading withdrawal.</p>
+<div class="stats"><div><b>$3M+</b>In Roundtable Member Withdrawals</div><div><b>7</b>Years</div><div><b>2,000+</b>Members Globally</div></div>
+<button class="btn" data-open>Join The Roundtable</button>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">Be honest with yourself</span>
+<h2>This class is perfect if…</h2>
+<ul class="check">
+<li>You’re brand new and want the right start.</li>
+<li>You’ve tried before and aren’t seeing results.</li>
+<li>You’re ready to follow a plan instead of guessing.</li>
+<li>You want confidence instead of stress.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">Show up live</span>
+<h2>Bonuses for live attendees</h2>
+<div class="grid2">
+<div class="card"><h3>🎤 Live Q&amp;A</h3><span class="muted" style="font-size:14px">Get your questions answered live.</span></div>
+<div class="card"><h3>📲 Access the system</h3><span class="muted" style="font-size:14px">Get access to The Roundtable system.</span></div>
+<div class="card" style="grid-column:1/-1"><h3>💰 $1,000 Trade Credit</h3><span class="muted" style="font-size:14px">One live attendee is chosen at random on the call to receive it.</span><p class="fine" style="padding:10px 0 0">Trade credit terms: one attendee is selected at random during the live class. The $1,000 credit is applied to the winner’s trading account with a minimum deposit of $50. If the winner loses their deposit, the credit is removed.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow">Questions</span>
+<h2>Before you register</h2>
+<details><summary>Is it really free?</summary><p>Yes. Registering and attending is free.</p></details>
+<details><summary>Do I need experience?</summary><p>No. This is built for beginners.</p></details>
+<details><summary>When and where is it?</summary><p>Live online. After you register you’ll get the invite to our chat, where the date and link are posted.</p></details>
+<details><summary>What if I can’t make it live?</summary><p>Reserve your spot anyway. Live attendees get the bonuses.</p></details>
+<details><summary>Is this advice?</summary><p>No. Everything is education only. Results vary and nothing is guaranteed.</p></details>
+</div>
+</section>
+
+<section style="border:0">
+<div class="wrap">
+<h2>Reserve your free seat before they’re gone</h2>
+<p class="muted">Live online · 100% free · limited spots.</p>
+<button class="btn" data-open>Reserve My Free Spot →</button>
+<p class="fine">Disclaimer: The Roundtable and Jalen Jones provide education only. Nothing on this page is financial, investment, or legal advice, or a recommendation to buy or sell anything. Trading carries a high level of risk, and you can lose some or all of your money. Never trade with money you can’t afford to lose. Results, testimonials, and figures shown, including member counts and member withdrawals, reflect individual experiences, are not typical, and do not guarantee future results. Your results depend on your own effort, experience, and market conditions. Giveaways and bonuses are offered at the host’s discretion to live attendees. <a href="#privacy" id="pplink" style="color:inherit">Privacy Policy</a> · © 2026 The Roundtable · Jalen Jones</p>
+<details id="privacy"><summary>Privacy Policy</summary>
+<p>Last updated: December 14, 2026</p>
+<p><b>What we collect.</b> When you register, we collect the information you enter in our sign-up form: your first and last name, email address, phone number, and city and state.</p>
+<p><b>How we use it.</b> We use your information to reserve your seat, send class reminders and updates by email and text, invite you to our private community chat, and tell you about future classes, events, and meetups near you.</p>
+<p><b>Text messages.</b> By checking the consent box, you agree to receive messages from The Roundtable by text. Message and data rates may apply. Reply STOP at any time to opt out.</p>
+<p><b>Who sees it.</b> We don’t sell your personal information. We use trusted services to run our sign-up, storage, email, and community chat (such as JotForm, Google Sheets, and Discord), and they process your information on our behalf under their own privacy policies. We may also share information if the law requires it.</p>
+<p><b>Your choices.</b> You can ask us to access, correct, or delete your information, or unsubscribe from emails, at any time by messaging Jalen Jones in The Roundtable Discord.</p>
+<p><b>Keeping it safe.</b> We take reasonable steps to protect your information, but no online system is completely secure.</p>
+<p><b>Changes.</b> We may update this policy and will post the new date here.</p>
+</details>
+</div>
+</section>
+
+
+<script>
+/* ===== EDIT THESE ===== */
+var CONFIG = {
+  FORM_URL: "https://form.jotform.com/262275105143146",
+  NEXT_CLASS: ""           // optional: e.g. "2026-12-20T19:00:00-05:00"; leave blank to hide the countdown
+};
+/* ====================== */
+document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){window.location.href=CONFIG.FORM_URL})});
+document.getElementById("pplink").addEventListener("click",function(){document.getElementById("privacy").open=true});
+var cd=document.getElementById("cd");
+if(!CONFIG.NEXT_CLASS){cd.style.display="none";document.getElementById("cdnote").style.display="none"}
+else{(function t(){var d=Math.max(0,new Date(CONFIG.NEXT_CLASS)-Date.now())/1000,v=[Math.floor(d/86400),Math.floor(d%86400/3600),Math.floor(d%3600/60),Math.floor(d%60)];
+cd.querySelectorAll("b").forEach(function(el,i){el.textContent=String(v[i]).padStart(2,"0")});setTimeout(t,1000)})()}
+</script>
+</body>
+</html>
