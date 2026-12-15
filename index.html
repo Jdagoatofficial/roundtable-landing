@@ -127,6 +127,7 @@ details p{margin:8px 0 0;color:var(--muted)}
 .done a{color:var(--accent);font-weight:700}
 .herow{text-align:center}.herow .facts div{text-align:center}.herow #sub{max-width:34ch;margin-left:auto;margin-right:auto}
 .herow h1{font-size:clamp(22px,7.1vw,40px)}.herow h1 .ln{display:block;white-space:nowrap}
+.pvid{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin:0 0 10px;border:1px solid rgba(157,255,60,.35)}.pvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.pvid .snd{bottom:8px}
 </style>
 </head>
 <body>
@@ -277,7 +278,7 @@ details p{margin:8px 0 0;color:var(--muted)}
 <button class="x" id="close" aria-label="Close">&times;</button>
 <h2 id="mt">Reserve your free spot</h2>
 <p class="muted">Live online · 100% free. Enter your info to lock your seat. You&rsquo;ll be taken to the private Discord right after.</p>
-<div class="fwrap"><div class="spin" id="spin">Loading&hellip;</div><iframe id="jf" title="Reserve your free spot" allow="fullscreen"></iframe></div>
+<div class="fwrap"><div class="pvid"><video id="pv" src="popup.mp4" poster="popup-poster.jpg" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video><button type="button" class="snd" id="psnd" aria-label="Turn sound on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg><span>Tap for sound</span></button></div><div class="spin" id="spin">Loading&hellip;</div><iframe id="jf" title="Reserve your free spot" allow="autoplay; fullscreen"></iframe></div>
 <div class="done" id="done"><b>You&rsquo;re in!</b><span>Taking you to the Discord&hellip;</span><a id="dl" href="#">Tap here if nothing happens</a></div>
 </div>
 </div>
@@ -291,8 +292,11 @@ var CONFIG = {
 };
 /* ====================== */
 var modal=document.getElementById("modal"),jf=document.getElementById("jf"),spin=document.getElementById("spin"),done=document.getElementById("done"),loads=0,finished=false;
-function openModal(){modal.classList.add("open");document.body.style.overflow="hidden";if(!jf.getAttribute("src")){loads=0;jf.setAttribute("src",CONFIG.FORM_URL)}}
-function closeModal(){modal.classList.remove("open");document.body.style.overflow=""}
+var pv=document.getElementById("pv"),psnd=document.getElementById("psnd");
+function playPV(){if(!pv)return;pv.currentTime=0;pv.muted=false;psnd.classList.add("off");var p=pv.play();if(p&&p.catch)p.catch(function(){pv.muted=true;psnd.classList.remove("off");var q=pv.play();if(q&&q.catch)q.catch(function(){})})}
+if(psnd){psnd.addEventListener("click",function(e){e.stopPropagation();pv.muted=false;pv.currentTime=0;pv.play();psnd.classList.add("off")});pv.addEventListener("click",function(){if(pv.muted){psnd.click()}else if(pv.paused){pv.play()}else{pv.pause()}})}
+function openModal(){modal.classList.add("open");document.body.style.overflow="hidden";playPV();if(!jf.getAttribute("src")){loads=0;jf.setAttribute("src",CONFIG.FORM_URL)}}
+function closeModal(){if(pv)pv.pause();modal.classList.remove("open");document.body.style.overflow=""}
 function finish(){if(finished)return;finished=true;spin.style.display="none";var dl=document.getElementById("dl");
   if(CONFIG.DISCORD_URL){dl.href=CONFIG.DISCORD_URL;done.classList.add("show");setTimeout(function(){window.location.href=CONFIG.DISCORD_URL},1800)}
   else{dl.style.display="none";done.querySelector("span").textContent="Your spot is reserved. Check your email for the next steps.";done.classList.add("show")}}
