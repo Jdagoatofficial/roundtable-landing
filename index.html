@@ -24,8 +24,13 @@ p{margin:0 0 12px}
 .btn{display:block;width:100%;background:var(--grad);color:var(--accent-text);border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
 .btn:active{transform:scale(.98)}
 .media{background:var(--surface);border:1px dashed var(--line);border-radius:14px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:12px;margin:16px 0}
-.vid{position:relative;aspect-ratio:16/9;margin:16px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(157,255,60,.4);box-shadow:0 0 26px rgba(157,255,60,.2);background:#000}
+.vid{position:relative;aspect-ratio:9/16;width:min(78%,300px);margin:16px auto;border-radius:18px;overflow:hidden;border:1px solid rgba(157,255,60,.4);box-shadow:0 0 26px rgba(157,255,60,.2);background:#000}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.snd{white-space:nowrap;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:9px 15px;border:0;border-radius:999px;background:rgba(11,11,13,.78);color:#fff;font:700 13px/1 inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(157,255,60,.55),0 0 16px rgba(157,255,60,.35);animation:sndp 1.8s ease-in-out infinite}
+.snd svg{color:#9dff3c}
+.snd.off{display:none}
+@keyframes sndp{50%{box-shadow:0 0 0 1px rgba(157,255,60,.9),0 0 24px rgba(157,255,60,.6)}}
 .host{display:flex;justify-content:center;margin:10px 0 18px}
 .host img{width:100%;max-width:340px;height:auto;filter:drop-shadow(0 0 26px rgba(157,255,60,.28))}
 .hostsec{text-align:center}
@@ -120,17 +125,19 @@ details p{margin:8px 0 0;color:var(--muted)}
 .done b{font-size:28px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .done span{color:var(--muted)}
 .done a{color:var(--accent);font-weight:700}
+.herow{text-align:center}.herow .facts div{text-align:center}.herow #sub{max-width:34ch;margin-left:auto;margin-right:auto}
+.herow h1{font-size:clamp(22px,7.1vw,40px)}.herow h1 .ln{display:block;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="bar">🚨 FREE LIVE CLASS · LIMITED SPOTS</div>
 
 <section>
-<div class="wrap">
+<div class="wrap herow">
 <span class="pill"><i class="dot"></i>LIVE ONLINE · FREE</span>
-<h1 id="headline">Learn How to Day Trade From Your Phone</h1>
+<h1 id="headline"><span class="ln">Learn How to Day Trade</span><span class="ln">From Your Phone</span></h1>
 <p class="muted" id="sub">A simple, step-by-step system taught live by Jalen Jones. No experience needed.</p>
-<div class="vid"><iframe src="https://player.vimeo.com/video/1255276362?dnt=1&title=0&byline=0&portrait=0" title="Welcome from Jalen Jones" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+<div class="vid"><video id="introv" src="intro.mp4" poster="poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video><button type="button" class="snd" id="snd" aria-label="Turn sound on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg><span>Tap for sound</span></button></div>
 <div class="facts">
 <div>Where<b>Live Online</b></div><div>Experience<b>None Needed</b></div>
 <div>Seats<b>Limited</b></div><div>Price<b>100% Free</b></div>
@@ -323,6 +330,15 @@ else{
     setTimeout(t,rm?1000:250);
   })();
 }
+
+(function(){var v=document.getElementById("introv"),b=document.getElementById("snd");if(!v||!b)return;
+v.muted=true;
+function tryPlay(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+if("IntersectionObserver"in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){if(v.paused&&!userPaused)tryPlay()}else if(!v.paused){v.pause()}})},{threshold:.35}).observe(v)}else{tryPlay()}
+var userPaused=false;
+b.addEventListener("click",function(ev){ev.stopPropagation();v.muted=false;v.volume=1;v.currentTime=0;userPaused=false;tryPlay();b.classList.add("off")});
+v.addEventListener("click",function(){if(!v.muted){if(v.paused){userPaused=false;tryPlay()}else{userPaused=true;v.pause()}}else{b.click()}});
+tryPlay()})();
 </script>
 </body>
 </html>
